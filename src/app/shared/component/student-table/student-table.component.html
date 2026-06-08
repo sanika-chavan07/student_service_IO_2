@@ -1,0 +1,86 @@
+<div class="table-responsive" *ngIf="getStdArr.length > 0; else noStudents">
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let std of getStdArr; trackBy: trackByStdID">
+
+                <td>{{std.fname}}</td>
+                <td>{{std.lname}}</td>
+                <td>{{std.email}}</td>
+                <td>{{std.contact}}</td>
+
+                <td>
+
+                    <span
+                        class="badge bg-success"
+                        *ngIf="std.isActive">
+
+                        Active
+
+                    </span>
+
+                    <span
+                        class="badge bg-danger"
+                        *ngIf="!std.isActive">
+
+                        Inactive
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button
+                        mat-mini-fab
+                        color="primary"
+                        (click)="onEditStd(std)">
+
+                        <mat-icon>edit</mat-icon>
+
+                    </button>
+
+                </td>
+
+                <td>
+
+                    <button
+                        mat-mini-fab
+                        color="warn"
+                        (click)="onRemove(std.stdId)">
+
+                        <mat-icon>delete</mat-icon>
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<ng-template #noStudents>
+
+    <p>
+        No Students !!!
+    </p>
+
+</ng-template>
